@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10171d" />
+    <title>手荷物X線検査 X-RAY BAG CHECK</title>
+    <meta
+      name="description"
+      content="空港の保安検査員になって、X線モニターに映るカバンを左右にスワイプして仕分ける60秒勝負のブラウザゲーム。危険物は左、問題なしは右。スマホ・PC で無料で遊べます。"
+    />
+    <!-- リンクを共有したときのカード（X、Note、LINE など）。画像は絶対 URL でないと読まれない -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="手荷物X線検査" />
+    <meta property="og:title" content="手荷物X線検査 X-RAY BAG CHECK" />
+    <meta
+      property="og:description"
+      content="X線モニターのカバンを見て、危険物なら左、問題なしなら右へスワイプ。60秒でどこまでさばける？ スマホ・PC のブラウザで無料プレイ。"
+    />
+    <meta property="og:url" content="https://tigerdriver.github.io/xray-check/" />
+    <meta property="og:image" content="https://tigerdriver.github.io/xray-check/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="手荷物X線検査のロゴと、X線モニターに映ったはさみ入りのカバン" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="X線検査" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    />
+    <script type="module" crossorigin src="./assets/index-CqVNa3Yt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cl7fN3Ig.css">
+  </head>
+  <body>
+    <div class="app">
+      <div class="hud">
+        <div><small>残り時間</small><b id="time">60</b></div>
+        <div><small>スコア</small><b id="score">0</b></div>
+        <div><small>コンボ</small><b id="combo">0</b></div>
+      </div>
+      <div class="bar"><i id="tbar"></i></div>
+      <div class="machine">
+        <div class="label">
+          <span><span class="led"></span>X-RAY 検査ライン 3</span><b id="bagno">BAG 001</b>
+        </div>
+        <div class="screen">
+          <div class="card" id="card"></div>
+          <div class="stamp ok" id="sok">OK</div>
+          <div class="stamp ng" id="sng">NG</div>
+          <div class="flash" id="flash"></div>
+          <div class="toast" id="toast"></div>
+        </div>
+        <div class="belt"></div>
+      </div>
+      <div class="rules" id="rules"><span>持ち込み禁止</span></div>
+      <div class="btns">
+        <button class="bng" id="bng" type="button">← NG<small>開けて検査</small></button>
+        <button class="bok" id="bok" type="button">OK →<small>通過</small></button>
+      </div>
+      <p class="note">キーボードは ← / → でも操作できます。</p>
+    </div>
+
+    <div class="screenfull" id="title">
+      <div class="tband"></div>
+      <div class="tinner">
+        <div class="en">X-RAY BAG CHECK</div>
+        <h1 class="logo">手荷物<br /><span>X線検査</span></h1>
+        <p class="tlead">危険物を見逃すな。<br />60秒でどこまでさばける？</p>
+        <div class="tmon">
+          <div class="tscan"></div>
+          <div id="tdemo"></div>
+        </div>
+        <div class="how">
+          <div><b style="color: var(--ng)">← 左スワイプ</b>危険物あり（NG）</div>
+          <div><b style="color: var(--ok)">右スワイプ →</b>問題なし（OK）</div>
+        </div>
+        <button class="big" id="start" type="button">検査をはじめる</button>
+        <p class="note" id="tbest"></p>
+        <p class="note privacy">アクセス解析：GoatCounter（Cookie なし）</p>
+      </div>
+      <div class="tband"></div>
+    </div>
+
+    <div class="overlay" id="brief" hidden>
+      <div class="panel wide">
+        <div class="en">BRIEFING</div>
+        <h2>本日の持ち込み禁止物</h2>
+        <div class="items" id="bitems"></div>
+        <div class="legend">
+          <span><i style="background: var(--org)"></i>有機物・液体</span
+          ><span><i style="background: var(--grn)"></i>電子機器</span
+          ><span><i style="background: var(--blu)"></i>金属</span>
+        </div>
+        <button class="big" id="go" type="button">検査開始</button>
+      </div>
+    </div>
+
+    <div class="overlay count" id="count" hidden><div id="cnum">3</div></div>
+
+    <div class="overlay" id="result" hidden>
+      <div class="panel">
+        <div class="en">SHIFT COMPLETE</div>
+        <div class="score" id="rscore">0</div>
+        <div class="newbest" id="rbest"></div>
+        <div class="res">
+          <div><small>さばいた数</small><b id="rcount">0</b></div>
+          <div><small>正解率</small><b id="racc">0%</b></div>
+          <div><small>最大コンボ</small><b id="rcombo">0</b></div>
+          <div><small>見逃した危険物</small><b id="rmiss">0</b></div>
+        </div>
+        <button class="big" id="retry" type="button">もう一度</button>
+        <button class="sub" id="totitle" type="button">タイトルに戻る</button>
+      </div>
+    </div>
+
+  </body>
+</html>
